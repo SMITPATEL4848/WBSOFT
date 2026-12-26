@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>weighbridge_PBMS — Offline-First .NET 9 Weighbridge Software</title>
+
+  <!-- Bootstrap 5.3 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+  <!-- 1. Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+        <span class="brand-badge font-mono">WB</span>
+        <div class="lh-sm">
+          <div class="fw-bold fs-6 text-white font-mono">weighbridge_PBMS</div>
+          <div class="text-secondary" style="font-size: 0.72rem;">.NET 9 • WinForms • SQLite</div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#slip-layout">Slip Layout</a></li>
+          <li class="nav-item"><a class="nav-link" href="#screenshots">Screenshots</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tech-stack">Tech Stack</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-amber rounded-3 px-3 py-2" href="#contact">
+              <i class="bi bi-envelope-paper me-1"></i> Request Demo
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Hero Section -->
+  <header id="top" class="hero-section py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill text-bg-dark border border-secondary-subtle px-3 py-2 mb-3 fw-medium">
+            <i class="bi bi-circle-fill text-success me-2" style="font-size: 0.55rem;"></i>
+            Offline-First Desktop Weighbridge System
+          </span>
+
+          <h1 class="display-4 fw-bold text-white mb-3 lh-sm">
+            Built for Speed on <span style="color: var(--accent-amber);">Real Weighbridges</span>
+          </h1>
+
+          <p class="lead text-secondary mb-4" style="max-width: 600px;">
+            An offline-first <strong class="text-light">C# / .NET 9 WinForms</strong> application backed by local <strong class="text-light">SQLite</strong>. Engineered for keyboard-only <code class="text-warning">Enter</code> workflows, RS-232 COM-port ingestion, PIN-gated audit controls, and calibrated 8×4 inch dot-matrix slip printing.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#slip-layout" class="btn btn-amber btn-lg rounded-3 px-4">
+              <i class="bi bi-printer me-2"></i>Try Slip Calibration
+            </a>
+            <a href="#screenshots" class="btn btn-outline-light btn-lg rounded-3 px-4">
+              <i class="bi bi-images me-2"></i>View 7 Screenshots
+            </a>
+          </div>
+
+          <div class="row g-3 pt-3 border-top border-secondary-subtle" style="max-width: 480px;">
+            <div class="col-4">
+              <div class="fs-4 fw-bold font-mono text-white">8×4"</div>
+              <div class="small text-secondary">Prefix / Blank Slip</div>
+            </div>
+            <div class="col-4">
+              <div class="fs-4 fw-bold font-mono text-white">100%</div>
+              <div class="small text-secondary">Offline SQLite</div>
+            </div>
+            <div class="col-4">
+              <div class="fs-4 fw-bold font-mono text-white">F1–F7</div>
+              <div class="small text-secondary">Keyboard Flow</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="indicator-card">
+            <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom border-secondary-subtle bg-black bg-opacity-50">
+              <div class="small font-mono text-secondary">
+                <i class="bi bi-display me-1 text-warning"></i> Live Indicator Readout
+              </div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle font-mono">COM3 • 9600 8N1</span>
+            </div>
+
+            <div class="p-4">
+              <div class="indicator-screen mb-3">
+                <div class="small font-mono text-secondary text-uppercase mb-1">Simulated Platform Weight (KG)</div>
+                <div id="liveWeight" class="weight-digits">057040</div>
+                <div id="stabilityBadge" class="small font-mono text-success mt-2">
+                  <i class="bi bi-check-circle-fill me-1"></i>STABLE • AUTO-CAPTURE READY
+                </div>
+              </div>
+
+              <button type="button" id="toggleSimBtn" class="btn btn-outline-warning btn-sm font-mono w-100 mb-3">
+                <i class="bi bi-pause-fill me-1"></i> Pause Simulation
+              </button>
+
+              <div class="row g-2 font-mono small">
+                <div class="col-6">
+                  <div class="p-2 rounded-3 bg-black bg-opacity-25 border border-secondary-subtle">
+                    <div class="text-secondary" style="font-size: 0.7rem;">SR. NO.</div>
+                    <div class="fw-bold text-warning">93249</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-2 rounded-3 bg-black bg-opacity-25 border border-secondary-subtle">
+                    <div class="text-secondary" style="font-size: 0.7rem;">VEHICLE NO.</div>
+                    <div class="fw-bold text-white">GJ-00-XX-1234</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Key Features Grid -->
+  <section id="features" class="py-5 my-lg-4">
+    <div class="container">
+      <div class="text-center mx-auto mb-5" style="max-width: 660px;">
+        <div class="text-uppercase font-mono small fw-semibold mb-2" style="color: var(--accent-amber);">Core Features</div>
+        <h2 class="fw-bold text-white mb-2">Engineered for High-Volume Weighbridges</h2>
+        <p class="text-secondary mb-0">Zero bloat, instant keyboard entry, and rock-solid local persistence for daily truck operations.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-keyboard"></i></div>
+            <h3 class="h5 fw-bold text-white mb-2">Keyboard-First Enter Flow</h3>
+            <p class="small text-secondary mb-0">Operate 100% without a mouse. Press <code class="text-warning">Enter</code> to step through Vehicle, Masters, Gross, Tare, and Amount fields, with <code class="text-warning">F1–F7</code> quick actions.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-printer"></i></div>
+            <h3 class="h5 fw-bold text-white mb-2">Pre-Printed (Prefix) &amp; Blank 8×4 Slip Printing</h3>
+            <p class="small text-secondary mb-0">Custom <code class="text-warning">System.Drawing.Printing</code> layouts support both blank sheets and pre-printed dot-matrix forms with saved X/Y calibration offsets.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-usb-symbol"></i></div>
+            <h3 class="h5 fw-bold text-white mb-2">COM-Port RS-232 Ingestion</h3>
+            <p class="small text-secondary mb-0">Dedicated <code class="text-warning">WeighbridgeSerialReader</code> parses incoming indicator streams in the background and auto-captures stable weights smoothly.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+            <h3 class="h5 fw-bold text-white mb-2">PIN-Gated Security (F3 / F4)</h3>
+            <p class="small text-secondary mb-0"><code class="text-warning">F3</code> Masters management and <code class="text-warning">F4</code> Void slip actions are protected behind an Admin PIN, with full audit reason logging in SQLite.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+            <h3 class="h5 fw-bold text-white mb-2">DAYREP &amp; CSV Exports</h3>
+            <p class="small text-secondary mb-0">Generate daily <code class="text-warning">DAYREP</code> summaries via <code class="text-warning">F2</code> and export clean CSV files directly for Excel accounting and reconciliation.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-database-check"></i></div>
+            <h3 class="h5 fw-bold text-white mb-2">Offline-First SQLite Storage</h3>
+            <p class="small text-secondary mb-0">Stores slips, masters, audit logs, and print settings locally in <code class="text-warning">%LocalAppData%\weighbridge_PBMS</code>—safe during internet outages.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive 8x4 Inch Dot-Matrix Slip Preview -->
+  <section id="slip-layout" class="py-5 border-top border-bottom border-secondary-subtle" style="background: rgba(17, 24, 39, 0.45);">
+    <div class="container py-lg-3">
+      <div class="text-center mx-auto mb-4" style="max-width: 700px;">
+        <div class="text-uppercase font-mono small fw-semibold mb-2" style="color: var(--accent-amber);">Interactive Print Calibration</div>
+        <h2 class="fw-bold text-white mb-2">8×4 Inch Dot-Matrix Slip Preview</h2>
+        <p class="text-secondary mb-0">Switch between <strong>Blank Slip Mode</strong> and <strong>Pre-Printed (Prefix) Mode</strong>, and drag the <strong>X/Y Offset (mm)</strong> sliders to simulate real <code class="text-warning">print_settings.json</code> alignment.</p>
+      </div>
+
+      <div class="slip-stage">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+          <div class="btn-group" role="group" aria-label="Slip Print Mode Toggle">
+            <button type="button" id="btnBlankMode" class="btn btn-amber btn-sm px-3">
+              <i class="bi bi-file-earmark-text me-1"></i> Blank Slip Mode
+            </button>
+            <button type="button" id="btnPreprintedMode" class="btn btn-outline-light btn-sm px-3">
+              <i class="bi bi-layers me-1"></i> Pre-Printed (Prefix) Mode
+            </button>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-4 bg-black bg-opacity-25 border border-secondary-subtle rounded-3 px-3 py-2">
+            <div style="min-width: 170px;">
+              <div class="d-flex justify-content-between small font-mono mb-1">
+                <label for="offsetX" class="text-light">X-Offset (mm)</label>
+                <span id="offsetXVal" class="text-warning">0 mm</span>
+              </div>
+              <input type="range" class="form-range" id="offsetX" min="-5" max="5" step="0.5" value="0" />
+            </div>
+
+            <div style="min-width: 170px;">
+              <div class="d-flex justify-content-between small font-mono mb-1">
+                <label for="offsetY" class="text-light">Y-Offset (mm)</label>
+                <span id="offsetYVal" class="text-warning">0 mm</span>
+              </div>
+              <input type="range" class="form-range" id="offsetY" min="-4" max="4" step="0.5" value="0" />
+            </div>
+
+            <button type="button" id="btnResetOffset" class="btn btn-outline-secondary btn-sm font-mono">
+              <i class="bi bi-arrow-counterclockwise"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="slip-scroll-wrapper">
+          <div id="slipSheet" class="slip-sheet">
+            <div class="pin-feed pin-feed-left slip-static" aria-hidden="true">
+              <span class="pin-hole"></span><span class="pin-hole"></span><span class="pin-hole"></span><span class="pin-hole"></span>
+              <span class="pin-hole"></span><span class="pin-hole"></span><span class="pin-hole"></span><span class="pin-hole"></span>
+            </div>
+
+            <div class="pin-feed pin-feed-right slip-static" aria-hidden="true">
+              <span class="pin-hole"></span><span class="pin-hole"></span><span class="pin-hole"></span><span class="pin-hole"></span>
+              <span class="pin-hole"></span><span class="pin-hole"></span><span class="pin-hole"></span><span class="pin-hole"></span>
+            </div>
+
+            <div class="slip-frame">
+              <div class="slip-header slip-static">
+                <div class="starburst-badge">
+                  <span>24</span><span>HOURS</span><span>SERVICE</span>
+                </div>
+
+                <div class="slip-company-banner">
+                  <div class="company-pill">DEMO WEIGHBRIDGE COMPANY</div>
+                  <div class="company-sub">abc Road, abc City, abc State</div>
+                  <div class="company-sub">Mo.: 0000000000</div>
+                </div>
+
+                <div class="starburst-badge">
+                  <span>CAPACITY</span><span class="big-cap">80</span><span>M. Tons</span>
+                </div>
+              </div>
+
+              <div class="slip-body-box">
+                <div class="slip-grid-row">
+                  <div class="slip-field"><span class="slip-label slip-static">Sr. No.:</span><span class="dot-val">93249</span></div>
+                  <div class="slip-field"><span class="slip-label slip-static">Vehicle No :</span><span class="dot-val">GJ-00-XX-1234</span></div>
+                  <div class="slip-field"><span class="slip-label slip-static">Material :</span><span class="dot-val">River Sand (Demo)</span></div>
+                </div>
+
+                <div class="slip-grid-row">
+                  <div class="slip-field"><span class="slip-label slip-static">Receiver :</span><span class="dot-val">Sample Contractor</span></div>
+                  <div class="slip-field"><span class="slip-label slip-static">Supplier :</span><span class="dot-val">Demo Quarry</span></div>
+                  <div class="slip-field"></div>
+                </div>
+
+                <div class="slip-grid-row">
+                  <div class="slip-field"><span class="slip-label slip-static">Gross Weight :</span><span class="dot-val">57040</span></div>
+                  <div class="slip-field"><span class="slip-label slip-static">Date :</span><span class="dot-val">25/12/2026</span></div>
+                  <div class="slip-field"><span class="slip-label slip-static">Time :</span><span class="dot-val">10:15</span></div>
+                </div>
+
+                <div class="slip-grid-row">
+                  <div class="slip-field"><span class="slip-label slip-static">Tare Weight :</span><span class="dot-val">18500</span></div>
+                  <div class="slip-field"><span class="slip-label slip-static">Date :</span><span class="dot-val">25/12/2026</span></div>
+                  <div class="slip-field"><span class="slip-label slip-static">Time :</span><span class="dot-val">11:02</span></div>
+                </div>
+
+                <div class="slip-grid-row">
+                  <div class="slip-field"><span class="slip-label slip-static">Net Weight :</span><span class="dot-val fw-bold">38540</span></div>
+                  <div class="slip-field"><span class="slip-label slip-static">Sign :</span><span class="dot-val">&nbsp;</span></div>
+                  <div class="slip-field"><span class="slip-label slip-static">Amount :</span><span class="dot-val">1200.00</span></div>
+                </div>
+
+                <div class="slip-footer">
+                  <div class="slip-static">
+                    <div class="fw-bold" style="font-size: 0.72rem; color: var(--slip-red);">Instruction:</div>
+                    <ul class="instruction-list">
+                      <li>Weighbridge is not responsible for any query in weight after the vehicle leaves the platform, responsible person should check weight.</li>
+                      <li>Material loaded in the vehicle accepted as confirm by the driver.</li>
+                      <li>Platform Size 30X10</li>
+                      <li>Subject to Local Jurisdiction.</li>
+                    </ul>
+                  </div>
+                  <div class="operator-sign-area">
+                    <span class="dot-val" style="font-size: 0.92rem;">Operator Sign</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Screenshots Gallery (7 Screens) -->
+  <section id="screenshots" class="py-5 border-bottom border-secondary-subtle">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+        <div>
+          <div class="text-uppercase font-mono small fw-semibold mb-1" style="color: var(--accent-amber);">App Preview</div>
+          <h2 class="fw-bold text-white mb-0">Application Screenshots</h2>
+        </div>
+        <span class="badge text-bg-dark border border-secondary-subtle px-3 py-2">7 Screens • Click to Zoom</span>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="shot-card h-100">
+            <img src="Assets/Img-1.png" class="shot-thumb" alt="Main Weighbridge Dashboard" data-bs-toggle="modal" data-bs-target="#shotModal" data-title="1. Main Dashboard & Live Weight" data-img="Assets/Img-1.png" />
+            <div class="p-3"><div class="small fw-semibold text-light">1. Main Dashboard &amp; Live Weight</div></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="shot-card h-100">
+            <img src="Assets/Img-2.png" class="shot-thumb" alt="Dashboard with F2 Modal" data-bs-toggle="modal" data-bs-target="#shotModal" data-title="2. Reports Overlay on Dashboard" data-img="Assets/Img-2.png" />
+            <div class="p-3"><div class="small fw-semibold text-light">2. Reports Overlay on Dashboard</div></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="shot-card h-100">
+            <img src="Assets/Img-3.png" class="shot-thumb" alt="F2 Reports Print and CSV Export" data-bs-toggle="modal" data-bs-target="#shotModal" data-title="3. F2 Reports, Print & CSV Export" data-img="Assets/Img-3.png" />
+            <div class="p-3"><div class="small fw-semibold text-light">3. F2 Reports, Print &amp; CSV Export</div></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="shot-card h-100">
+            <img src="Assets/Img-4.png" class="shot-thumb" alt="8x4 Paper Mode and XY Offset" data-bs-toggle="modal" data-bs-target="#shotModal" data-title="4. 8×4 Paper Mode & X/Y Offset" data-img="Assets/Img-4.png" />
+            <div class="p-3"><div class="small fw-semibold text-light">4. 8×4 Paper Mode &amp; X/Y Offset</div></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="shot-card h-100">
+            <img src="Assets/Img-5.png" class="shot-thumb" alt="Print Dialog and Fallback" data-bs-toggle="modal" data-bs-target="#shotModal" data-title="5. Print Dialog & Fallback" data-img="Assets/Img-5.png" />
+            <div class="p-3"><div class="small fw-semibold text-light">5. Print Dialog &amp; Fallback</div></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="shot-card h-100">
+            <img src="Assets/Img-6.png" class="shot-thumb" alt="COM Port Settings" data-bs-toggle="modal" data-bs-target="#shotModal" data-title="6. COM Port Settings & Auto-Capture" data-img="Assets/Img-6.png" />
+            <div class="p-3"><div class="small fw-semibold text-light">6. COM Port Settings &amp; Auto-Capture</div></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="shot-card h-100">
+            <img src="Assets/Img-7.png" class="shot-thumb" alt="Masters PIN F3 Gate" data-bs-toggle="modal" data-bs-target="#shotModal" data-title="7. Masters PIN (F3) Security" data-img="Assets/Img-7.png" />
+            <div class="p-3"><div class="small fw-semibold text-light">7. Masters PIN (F3) Security</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Tech Stack -->
+  <section id="tech-stack" class="py-5 my-lg-3">
+    <div class="container text-center">
+      <div class="text-uppercase font-mono small fw-semibold mb-2" style="color: var(--accent-amber);">Tech Stack &amp; Architecture</div>
+      <h2 class="fw-bold text-white mb-4">Modern .NET Desktop Engineering</h2>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <span class="tech-pill"><i class="bi bi-cpu text-warning"></i>.NET 9</span>
+        <span class="tech-pill"><i class="bi bi-code-slash text-warning"></i>C#</span>
+        <span class="tech-pill"><i class="bi bi-window text-info"></i>WinForms</span>
+        <span class="tech-pill"><i class="bi bi-database text-success"></i>SQLite</span>
+        <span class="tech-pill"><i class="bi bi-printer text-warning"></i>System.Drawing.Printing</span>
+        <span class="tech-pill"><i class="bi bi-plug text-info"></i>RS-232 COM Port</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Request Demo / Contact Section -->
+  <section id="contact" class="py-5 border-top border-secondary-subtle">
+    <div class="container">
+      <div class="contact-panel">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <div class="text-uppercase font-mono small fw-semibold mb-2" style="color: var(--accent-amber);">Request Demo</div>
+            <h2 class="fw-bold text-white mb-3">Contact for Setup &amp; Evaluation</h2>
+            <p class="text-secondary small mb-3">
+              Looking to evaluate <strong class="text-light">weighbridge_PBMS</strong> for your weighbridge or portfolio review? Reach out via WhatsApp, Email, or the form.
+            </p>
+            <div class="alert alert-dark border-secondary-subtle small py-2 px-3 mb-4">
+              <i class="bi bi-shield-check text-warning me-2"></i>
+              <strong>Privacy Note:</strong> Source code is kept private, and all live demo builds strictly use dummy data.
+            </div>
+
+            <div class="d-grid gap-2 mb-4">
+              <a href="https://wa.me/70690066XX=Hi%2C%20I%20would%20like%20a%20demo%20of%20weighbridge_PBMS." target="_blank" rel="noopener noreferrer" class="btn btn-success py-2 fw-semibold rounded-3">
+                <i class="bi bi-whatsapp me-2"></i>WhatsApp for Demo
+              </a>
+              <a href="mailto:smitpatel4488@gmail.com?subject=Demo%20Request%20-%20weighbridge_PBMS" class="btn btn-outline-warning py-2 fw-semibold rounded-3">
+                <i class="bi bi-envelope-fill me-2"></i>Email for Demo
+              </a>
+            </div>
+
+            <div class="small font-mono text-secondary border-top border-secondary-subtle pt-3">
+              <div><i class="bi bi-telephone me-2"></i>70690066XX</div>
+              <div><i class="bi bi-geo-alt me-2"></i>abc Road, abc City, abc State</div>
+              <div><i class="bi bi-envelope me-2"></i>smitpatel4488@gmail.com</div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <form id="inquiryForm" novalidate>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="reqName" class="form-label small text-light">Full Name</label>
+                  <input type="text" class="form-control form-control-dark" id="reqName" placeholder="Your Name" required />
+                  <div id="nameError" class="invalid-feedback small font-mono">
+                    Please enter your full name.
+                  </div>
+                </div>
+                <!-- <div class="col-sm-6">
+                  <label for="reqPhone" class="form-label small text-light">Phone / WhatsApp</label>
+                  <input type="tel" class="form-control form-control-dark" id="reqPhone" placeholder="+91 00000 00000" required />
+                </div> -->
+                <div class="col-sm-6">
+                <label for="reqPhone" class="form-label small text-light">Phone / WhatsApp</label>
+                <input
+                  type="tel"
+                  class="form-control form-control-dark"
+                  id="reqPhone"
+                  name="phone"
+                  placeholder="+91 98765 43210"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  required
+                />
+                <div id="phoneError" class="invalid-feedback small font-mono">
+                  Please add a valid phone number (10-digit mobile or +91 format).
+                </div>
+              </div>
+                <div class="col-12">
+                  <label for="reqOrg" class="form-label small text-light">Organization / Yard</label>
+                  <input type="text" class="form-control form-control-dark" id="reqOrg" placeholder="Demo Weighbridge Company" />
+                </div>
+                <div class="col-12">
+                  <label for="reqNotes" class="form-label small text-light">Message</label>
+                  <textarea class="form-control form-control-dark" id="reqNotes" rows="3" placeholder="Tell us about your COM-port indicator, dot-matrix printer, or demo schedule..."></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-amber px-4 py-2 rounded-3">
+                    <i class="bi bi-send me-2"></i>Send Inquiry
+                  </button>
+                  <div id="formFeedback" class="small font-mono text-success mt-2 d-none">
+                    Opening your email client with the pre-filled inquiry...
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Footer -->
+  <footer class="py-4 border-top border-secondary-subtle text-center">
+    <div class="container">
+      <p class="small text-secondary mb-0">
+        &copy; 2026 <strong class="text-light font-mono">weighbridge_PBMS</strong> &bull; Demo Weighbridge Company &bull; abc Road, abc City, abc State
+      </p>
+    </div>
+  </footer>
+
+  <!-- Single Lightbox Modal -->
+  <div class="modal fade" id="shotModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content bg-dark text-white border-secondary">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title" id="shotModalTitle">Screenshot</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="shotModalImg" src="" class="img-fluid rounded" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="assets/app.js"></script>
+</body>
+</html>
